@@ -137,7 +137,10 @@ const SWITCH_SETTINGS = [
 ] as const
 
 for (const [switchName, owner] of SWITCH_SETTINGS) {
-  for (const sleptBy of ['the desktop sidebar', 'another client'] as const) {
+  for (const sleptBy of [
+    'the desktop sidebar',
+    ...Array.from({ length: 10 }, (_, i) => `another client #${i + 1}`)
+  ]) {
     test(`switch ${switchName}: a server terminal slept by ${sleptBy} wakes when its pane is shown, and answers typed input`, async ({
       testRepoPath
     }, testInfo) => {
